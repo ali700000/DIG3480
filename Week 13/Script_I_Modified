@@ -1,0 +1,37 @@
+using UnityEngine;
+
+public class HealthPackSpawner : MonoBehaviour
+{
+    public GameObject healthPackPrefab;
+    public BoxCollider2D spawnArea;
+    public float spawnInterval = 10f;
+
+    private PlayerHealth playerHealth;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        playerHealth = GameObject.FindGameObjectWithTag("Player")
+            .GetComponent<PlayerHealth>();
+
+        InvokeRepeating("SpawnHealthPack", 2f, spawnInterval);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    private void SpawnHealthPack()
+    {
+        Bounds bounds = spawnArea.bounds;
+
+        float randomX = Random.Range(bounds.min.x, bounds.max.x);
+        float randomY = Random.Range(bounds.min.y, bounds.max.y);
+
+        Vector2 randomPosition = new Vector2(randomX, randomY);
+
+        Instantiate(healthPackPrefab, randomPosition, Quaternion.identity);
+    }
+}
