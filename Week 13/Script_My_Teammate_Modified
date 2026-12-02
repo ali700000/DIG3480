@@ -1,0 +1,117 @@
+using TMPro;
+using UnityEngine;
+using System.Collections;
+
+public class Dialogue : MonoBehaviour
+{
+    public TextMeshProUGUI dialogueText;
+
+    public string[] dialogues =
+    {
+        "Hello, Player!",
+        "Welcome to our village!",
+        "Be careful! There are enemies around!"
+    };
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            StartCoroutine(ShowDialogue());
+        }
+    }
+    IEnumerator ShowDialogue()
+    {
+        for (int i = 0; i < dialogues.Length; i++)
+        {
+            dialogueText.text = dialogues[i];
+
+            yield return new WaitForSeconds(3f);
+        }
+
+        dialogueText.text = "";
+    }
+}
+
+
+
+using UnityEngine;
+using System.Collections;
+
+public class SpawnEnemy : MonoBehaviour
+{
+    public GameObject enemyPrefab;
+    public float spawnRange = 5f;
+    public bool isSpawning = true;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        StartCoroutine(SpawnEnemyNow());
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    IEnumerator SpawnEnemyNow()
+    {
+        while(isSpawning == true)
+        {
+            Spawn();
+            yield return new WaitForSeconds(3f);
+        }
+    }
+
+    void Spawn()
+    {
+        float randomX = Random.Range(-spawnRange, spawnRange);
+        float randomY = Random.Range(-spawnRange, spawnRange);
+
+        Vector3 spawnPosition = transform.position + new Vector3(randomX, randomY, 0f);
+
+        Destroy(Instantiate(enemyPrefab, spawnPosition, Quaternion.identity), 5f);
+    }
+}
+
+
+
+using System;
+using UnityEngine;
+
+public class BigRedButton : MonoBehaviour
+{
+    public SpawnEnemy spawnEnemy;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            spawnEnemy.isSpawning = false;
+            Destroy(gameObject);
+        }
+    }
+}
